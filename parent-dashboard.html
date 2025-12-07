@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Кабинет родителя</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li>
+                <a href="parent-dashboard.html" class="active"
+                  >Кабинет родителя</a
+                >
+              </li>
+              <li><a href="login.html" id="logoutBtn">Выйти</a></li>
+            </ul>
+          </nav>
+          <div class="user-info">
+            <span id="parentName">Родитель</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="dashboard-header">
+        <h2>Кабинет родителя</h2>
+        <p>Отслеживайте успехи вашего ребенка</p>
+      </div>
+
+      <div class="parent-dashboard">
+        <div class="children-list">
+          <h3>Мои дети в системе</h3>
+          <div id="childrenContainer">
+            <!-- Список детей будет загружен через JavaScript -->
+          </div>
+        </div>
+
+        <div class="parent-content">
+          <div class="content-tabs">
+            <button class="content-tab active" data-tab="child-schedule">
+              Расписание
+            </button>
+            <button class="content-tab" data-tab="child-progress">
+              Успеваемость
+            </button>
+            <button class="content-tab" data-tab="child-attendance">
+              Посещаемость
+            </button>
+          </div>
+
+          <div class="content-panes">
+            <!-- Расписание -->
+            <div id="child-schedule" class="content-pane active">
+              <h3 id="selectedChildName">Расписание [Имя ребенка]</h3>
+              <div class="schedule-container">
+                <div id="childSchedule">
+                  <!-- Расписание ребенка -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Успеваемость -->
+            <div id="child-progress" class="content-pane">
+              <h3 id="progressChildName">Успеваемость</h3>
+
+              <div class="progress-period">
+                <select id="progressPeriod">
+                  <option value="month">За месяц</option>
+                  <option value="quarter">За 3 месяца</option>
+                  <option value="year">За год</option>
+                </select>
+              </div>
+
+              <div class="progress-metrics">
+                <div class="metric-card">
+                  <h4>Технические навыки</h4>
+                  <div class="metric-value" id="techValue">8.2/10</div>
+                  <div class="metric-trend up">+0.3</div>
+                </div>
+                <div class="metric-card">
+                  <h4>Физическая форма</h4>
+                  <div class="metric-value" id="physValue">7.8/10</div>
+                  <div class="metric-trend up">+0.5</div>
+                </div>
+                <div class="metric-card">
+                  <h4>Тактическое понимание</h4>
+                  <div class="metric-value" id="tacValue">8.5/10</div>
+                  <div class="metric-trend neutral">+0.0</div>
+                </div>
+                <div class="metric-card">
+                  <h4>Отношение к делу</h4>
+                  <div class="metric-value" id="attValue">9.2/10</div>
+                  <div class="metric-trend up">+0.4</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Посещаемость -->
+            <div id="child-attendance" class="content-pane">
+              <h3 id="attendanceChildName">Посещаемость тренировок</h3>
+
+              <div class="attendance-overview">
+                <div class="attendance-stats">
+                  <div class="attendance-card primary">
+                    <div class="attendance-value" id="attendanceRate">92%</div>
+                    <div class="attendance-label">Общая посещаемость</div>
+                  </div>
+                  <div class="attendance-card success">
+                    <div class="attendance-value" id="trainingCount">24/26</div>
+                    <div class="attendance-label">Тренировки</div>
+                  </div>
+                  <div class="attendance-card warning">
+                    <div class="attendance-value" id="matchesCount">8/10</div>
+                    <div class="attendance-label">Матчи</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="attendance-history">
+                <h4>Последние посещения</h4>
+                <div id="attendanceList">
+                  <!-- История посещений -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+      </div>
+    </footer>
+
+    <script src="js/parent.js"></script>
+  </body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Регистрация футболиста</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Unisender не требует дополнительных библиотек -->
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="login.html">Вход в систему</a></li>
+              <li>
+                <a href="player-registration.html" class="active"
+                  >Регистрация</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="registration-container">
+        <div class="registration-header">
+          <h2>Регистрация футболиста</h2>
+          <p>
+            После регистрации ваша заявка будет отправлена на подтверждение
+            администратору
+          </p>
+
+          <div class="unisender-config-info">
+            <h4>📧 Настройка Unisender</h4>
+            <p>
+              Для работы email-приглашений необходимо настроить API ключ в файле
+              <code>js/email-config.js</code>
+            </p>
+            <p>
+              <strong>Текущий статус:</strong>
+              <span id="unisenderStatus">Проверка...</span>
+            </p>
+            <div id="connectionTestResult"></div>
+          </div>
+        </div>
+
+        <form id="playerRegistrationForm" class="registration-form">
+          <div class="form-section">
+            <h3>👤 Личные данные футболиста</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="playerFirstName">Имя футболиста *</label>
+                <input
+                  type="text"
+                  id="playerFirstName"
+                  required
+                  placeholder="Иван"
+                />
+              </div>
+              <div class="form-group">
+                <label for="playerLastName">Фамилия футболиста *</label>
+                <input
+                  type="text"
+                  id="playerLastName"
+                  required
+                  placeholder="Петров"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="playerEmail">Email футболиста *</label>
+                <input
+                  type="email"
+                  id="playerEmail"
+                  required
+                  placeholder="ivan.petrov@example.com"
+                />
+              </div>
+              <div class="form-group">
+                <label for="playerPassword">Пароль *</label>
+                <input
+                  type="password"
+                  id="playerPassword"
+                  required
+                  minlength="6"
+                  placeholder="Не менее 6 символов"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="playerBirthDate">Дата рождения *</label>
+                <input type="date" id="playerBirthDate" required />
+              </div>
+              <div class="form-group">
+                <label for="playerPhone">Телефон для связи</label>
+                <input
+                  type="tel"
+                  id="playerPhone"
+                  placeholder="+7 (999) 123-45-67"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>⚽ Футбольные данные</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="playerPosition">Амплуа *</label>
+                <select id="playerPosition" required>
+                  <option value="">Выберите позицию</option>
+                  <option value="goalkeeper">Вратарь</option>
+                  <option value="defender">Защитник</option>
+                  <option value="midfielder">Полузащитник</option>
+                  <option value="forward">Нападающий</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="playerTeam">Команда *</label>
+                <select id="playerTeam" required>
+                  <option value="">Выберите команду</option>
+                  <option value="u10">U10 (до 10 лет)</option>
+                  <option value="u12">U12 (до 12 лет)</option>
+                  <option value="u14">U14 (до 14 лет)</option>
+                  <option value="u16">U16 (до 16 лет)</option>
+                  <option value="u18">U18 (до 18 лет)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>👨‍👩‍👧‍👦 Данные родителя</h3>
+            <div class="form-group">
+              <label for="parentEmail">Email родителя *</label>
+              <input
+                type="email"
+                id="parentEmail"
+                required
+                placeholder="parent@example.com"
+              />
+              <small
+                >На этот email будет отправлено приглашение для регистрации
+                родителя через Unisender</small
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              📨 Отправить заявку на регистрацию
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary hidden"
+              id="loadingBtn"
+              disabled
+            >
+              <span class="loading-spinner"></span>
+              Отправка заявки через Unisender...
+            </button>
+          </div>
+        </form>
+
+        <div id="success-message" class="success-message hidden">
+          <div class="success-header">
+            <h3>✅ Заявка успешно отправлена!</h3>
+            <p>
+              Ваша заявка на регистрацию отправлена на проверку администратору.
+            </p>
+          </div>
+
+          <div class="email-status" id="emailStatusInfo">
+            <!-- Статус отправки email будет здесь -->
+          </div>
+
+          <div class="registration-link-card">
+            <h4>🔗 Ссылка для регистрации родителя:</h4>
+            <div class="link-container">
+              <code id="registrationLink"></code>
+              <button
+                class="btn btn-small copy-btn"
+                onclick="copyRegistrationLink()"
+              >
+                📋 Копировать
+              </button>
+            </div>
+            <p class="link-help">
+              Отправьте эту ссылку родителю, если email не пришел
+            </p>
+          </div>
+
+          <div class="success-actions">
+            <a href="login.html" class="btn btn-secondary"
+              >🚪 Войти в систему</a
+            >
+            <a href="index.html" class="btn btn-primary">🏠 На главную</a>
+          </div>
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+          <h3>❌ Ошибка отправки</h3>
+          <p id="errorText">Произошла ошибка при отправке заявки.</p>
+          <div class="error-details hidden" id="errorDetails">
+            <p><strong>Детали ошибки:</strong></p>
+            <pre id="errorDetailsText"></pre>
+          </div>
+          <div class="error-actions">
+            <button class="btn btn-primary" onclick="location.reload()">
+              🔄 Попробовать снова
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="showManualRegistration()"
+            >
+              📝 Ручная регистрация
+            </button>
+          </div>
+        </div>
+
+        <div id="manual-registration" class="info-box hidden">
+          <h4>📝 Ручная отправка приглашения</h4>
+          <p>Если автоматическая отправка email не работает:</p>
+          <ol>
+            <li>Скопируйте ссылку выше</li>
+            <li>
+              Отправьте ее родителю любым удобным способом (мессенджер, SMS и
+              т.д.)
+            </li>
+            <li>Родитель перейдет по ссылке и завершит регистрацию</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+        <p class="footer-note">Работает на Unisender API</p>
+      </div>
+    </footer>
+
+    <script src="js/email-config.js"></script>
+    <script src="js/player.js"></script>
+  </body>
+</html>

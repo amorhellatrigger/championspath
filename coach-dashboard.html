@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Панель тренера</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li>
+                <a href="coach-dashboard.html" class="active">Панель тренера</a>
+              </li>
+              <li><a href="login.html" id="logoutBtn">Выйти</a></li>
+            </ul>
+          </nav>
+          <div class="user-info">
+            <span id="coachName">Тренер</span>
+            <span id="coachTeam">Команда</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="dashboard-header">
+        <h2>Панель тренера</h2>
+        <p id="coachInfo">Управление тренировочным процессом</p>
+      </div>
+
+      <div class="coach-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="team-overview">
+            Обзор команды
+          </button>
+          <button class="tab-btn" data-tab="training-planning">
+            Планирование тренировок
+          </button>
+          <button class="tab-btn" data-tab="player-progress">
+            Прогресс игроков
+          </button>
+          <button class="tab-btn" data-tab="match-schedule">
+            Расписание матчей
+          </button>
+          <button class="tab-btn" data-tab="reports">Генерация отчетов</button>
+        </div>
+
+        <div class="tab-content">
+          <!-- Обзор команды -->
+          <div id="team-overview" class="tab-pane active">
+            <h3>Моя команда</h3>
+            <div class="team-stats">
+              <div class="stat-card">
+                <span class="stat-number" id="totalPlayers">0</span>
+                <span class="stat-label">Футболистов</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="avgAge">0</span>
+                <span class="stat-label">Средний возраст</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="trainingCount">0</span>
+                <span class="stat-label">Тренировок в неделю</span>
+              </div>
+            </div>
+
+            <div class="players-list">
+              <h4>Состав команды</h4>
+              <div id="playersContainer">
+                <!-- Список игроков будет загружен через JavaScript -->
+              </div>
+            </div>
+          </div>
+          <!-- Добавьте содержимое вкладки -->
+          <div id="reports" class="tab-pane">
+            <h3>Генерация отчетов</h3>
+
+            <div class="report-filters">
+              <div class="filter-group">
+                <label for="reportPeriod">Период:</label>
+                <select id="reportPeriod">
+                  <!-- Заполнится через JavaScript -->
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="reportPlayer">Игрок:</label>
+                <select id="reportPlayer">
+                  <!-- Заполнится через JavaScript -->
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="reportFormat">Формат:</label>
+                <select id="reportFormat">
+                  <option value="pdf">PDF</option>
+                  <option value="html">HTML</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="report-templates" id="reportTemplates">
+              <!-- Шаблоны отчетов загрузятся через JavaScript -->
+            </div>
+
+            <div
+              class="report-preview"
+              id="reportPreview"
+              style="display: none"
+            >
+              <h4>Предпросмотр отчета</h4>
+              <div id="previewContent"></div>
+              <button class="btn btn-primary" onclick="downloadCurrentReport()">
+                Скачать отчет
+              </button>
+            </div>
+          </div>
+          <!-- Планирование тренировок -->
+          <div id="training-planning" class="tab-pane">
+            <h3>Планирование тренировок</h3>
+            <div class="training-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="trainingDate">Дата тренировки</label>
+                  <input type="date" id="trainingDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="trainingTime">Время</label>
+                  <input type="time" id="trainingTime" required />
+                </div>
+                <div class="form-group">
+                  <label for="trainingDuration"
+                    >Продолжительность (минуты)</label
+                  >
+                  <input
+                    type="number"
+                    id="trainingDuration"
+                    min="30"
+                    max="180"
+                    value="90"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="trainingFocus">Основной фокус тренировки</label>
+                <select id="trainingFocus" onchange="toggleTestsSection()">
+                  <option value="technical">Техническая подготовка</option>
+                  <option value="tactical">Тактическая подготовка</option>
+                  <option value="physical">Физическая подготовка</option>
+                  <option value="game">Игровая практика</option>
+                  <option value="tests">Сдача нормативов</option>
+                  <!-- НОВАЯ ОПЦИЯ -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="trainingObjectives">Цели тренировки</label>
+                <textarea
+                  id="trainingObjectives"
+                  rows="3"
+                  placeholder="Опишите основные цели тренировки..."
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="trainingExercises">Упражнения</label>
+                <textarea
+                  id="trainingExercises"
+                  rows="4"
+                  placeholder="Опишите план упражнений..."
+                ></textarea>
+              </div>
+              <button class="btn btn-primary" onclick="saveTraining()">
+                Сохранить план тренировки
+              </button>
+            </div>
+            <div id="testsSection" style="display: none">
+              <div class="form-group">
+                <label>Выберите нормативы:</label>
+                <div class="tests-checkboxes">
+                  <label
+                    ><input type="checkbox" name="test" value="sprint30" /> Бег
+                    30 метров</label
+                  >
+                  <label
+                    ><input type="checkbox" name="test" value="sprint100" /> Бег
+                    100 метров</label
+                  >
+                  <label
+                    ><input type="checkbox" name="test" value="jump" /> Прыжок в
+                    длину</label
+                  >
+                  <label
+                    ><input type="checkbox" name="test" value="endurance" /> Бег
+                    1000 метров</label
+                  >
+                  <label
+                    ><input type="checkbox" name="test" value="dribble" />
+                    Дриблинг 50 метров</label
+                  >
+                  <label
+                    ><input type="checkbox" name="test" value="passing" />
+                    Точность передач</label
+                  >
+                  <label
+                    ><input type="checkbox" name="test" value="shooting" />
+                    Точность ударов</label
+                  >
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-small"
+                onclick="showTestStandards()"
+              >
+                Показать нормативы
+              </button>
+            </div>
+
+            <div class="training-schedule">
+              <h4>Ближайшие тренировки</h4>
+              <div id="upcomingTrainings">
+                <!-- Расписание тренировок -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Прогресс игроков -->
+          <!-- Прогресс игроков -->
+          <div id="player-progress" class="tab-pane">
+            <h3>Отслеживание прогресса игроков</h3>
+
+            <div class="progress-filters">
+              <select id="playerSelect">
+                <option value="">Выберите футболиста</option>
+              </select>
+              <select id="metricSelect">
+                <option value="attendance">Посещаемость</option>
+                <option value="technical">Технические навыки</option>
+                <option value="physical">Физические показатели</option>
+                <option value="tactical">Тактическое понимание</option>
+              </select>
+            </div>
+
+            <div class="progress-chart">
+              <div id="progressChartPlaceholder">
+                <p>График прогресса будет отображаться здесь</p>
+              </div>
+            </div>
+
+            <div class="player-notes">
+              <h4>Заметки тренера для выбранного игрока</h4>
+              <textarea
+                id="coachNotes"
+                rows="4"
+                placeholder="Заметки о прогрессе игрока..."
+              ></textarea>
+              <button class="btn btn-small" onclick="saveCoachNotes()">
+                Сохранить заметки
+              </button>
+            </div>
+          </div>
+
+          <!-- Расписание матчей -->
+          <!-- Расписание матчей -->
+          <div id="match-schedule" class="tab-pane">
+            <h3>Расписание матчей и тренировок</h3>
+
+            <div class="matches-actions">
+              <button class="btn btn-primary" onclick="openMatchForm()">
+                Добавить матч
+              </button>
+              <!-- <button class="btn btn-secondary" onclick="openTrainingForm()">
+                Добавить тренировку
+              </button> -->
+            </div>
+            <!-- Календарь тренера -->
+            <div class="coach-calendar">
+              <h4>Календарь событий</h4>
+              <div class="calendar">
+                <div class="calendar-header">
+                  <h4 id="coachCalendarMonth">Декабрь 2023</h4>
+                  <div class="calendar-nav">
+                    <button
+                      class="btn btn-small btn-refresh"
+                      onclick="refreshCoachCalendar()"
+                      title="Обновить календарь"
+                    >
+                      🔄 Обновить
+                    </button>
+                    <button
+                      class="btn btn-small"
+                      onclick="changeCoachMonth(-1)"
+                    >
+                      ‹ Пред
+                    </button>
+                    <button class="btn btn-small" onclick="goToCoachToday()">
+                      Сегодня
+                    </button>
+                    <button class="btn btn-small" onclick="changeCoachMonth(1)">
+                      След ›
+                    </button>
+                  </div>
+                </div>
+                <div class="calendar-grid" id="coachCalendarGrid">
+                  <!-- Календарь будет сгенерирован через JavaScript -->
+                </div>
+              </div>
+            </div>
+            <div class="matches-list" id="matchesList">
+              <!-- Список матчей -->
+            </div>
+          </div>
+          <!-- Модальное окно добавления матча -->
+          <div id="matchFormModal" class="modal">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3>Добавить матч</h3>
+                <button class="close-modal" onclick="closeMatchForm()">
+                  ×
+                </button>
+              </div>
+              <div class="match-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="matchDate">Дата матча *</label>
+                    <input type="date" id="matchDate" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="matchTime">Время *</label>
+                    <input type="time" id="matchTime" required />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="homeTeam">Наша команда *</label>
+                    <input
+                      type="text"
+                      id="homeTeam"
+                      value="Наша команда"
+                      readonly
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="awayTeam">Команда соперника *</label>
+                    <input
+                      type="text"
+                      id="awayTeam"
+                      placeholder="Название команды соперника"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="matchLocation">Место проведения *</label>
+                  <input
+                    type="text"
+                    id="matchLocation"
+                    placeholder="Стадион, адрес"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="matchType">Тип матча</label>
+                  <select id="matchType">
+                    <option value="friendly">Товарищеский матч</option>
+                    <option value="league">Лига/Чемпионат</option>
+                    <option value="cup">Кубковый матч</option>
+                    <option value="tournament">Турнир</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="matchNotes">Примечания</label>
+                  <textarea
+                    id="matchNotes"
+                    rows="3"
+                    placeholder="Дополнительная информация о матче..."
+                  ></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="saveMatch()"
+                  >
+                    Сохранить матч
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="closeMatchForm()"
+                  >
+                    Отмена
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Модальное окно формирования состава -->
+          <div id="formationModal" class="modal">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3>Формирование состава</h3>
+                <button class="close-modal" onclick="closeFormationModal()">
+                  ×
+                </button>
+              </div>
+              <div class="formation-builder">
+                <div class="formation-selector">
+                  <label>Схема игры:</label>
+                  <select id="formationSelect" onchange="changeFormation()">
+                    <option value="4-4-2">4-4-2</option>
+                    <option value="4-3-3">4-3-3</option>
+                    <option value="4-2-3-1">4-2-3-1</option>
+                    <option value="3-5-2">3-5-2</option>
+                    <option value="4-1-4-1">4-1-4-1</option>
+                  </select>
+                </div>
+
+                <div class="formation-preview">
+                  <h4>Расстановка игроков</h4>
+                  <div class="formation-field" id="formationField">
+                    <!-- Поле с позициями -->
+                  </div>
+                </div>
+
+                <div id="positionSelectors">
+                  <!-- Селекторы позиций -->
+                </div>
+
+                <div class="formation-actions">
+                  <button class="btn btn-primary" onclick="saveLineup()">
+                    Сохранить состав
+                  </button>
+                  <button
+                    class="btn btn-secondary"
+                    onclick="closeFormationModal()"
+                  >
+                    Отмена
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Модальное окно для оценки игроков -->
+          <div id="ratingModal" class="modal">
+            <div class="modal-content" style="max-width: 900px">
+              <div class="modal-header">
+                <h3 id="ratingModalTitle">Оценка игроков</h3>
+                <button class="close-modal" onclick="closeRatingModal()">
+                  ×
+                </button>
+              </div>
+              <div class="rating-content">
+                <div class="rating-info" id="ratingEventInfo">
+                  <!-- Информация о событии -->
+                </div>
+
+                <div class="rating-instructions">
+                  <p>📊 Оцените игроков по 4 критериям (1-10 баллов):</p>
+                  <ul>
+                    <li>
+                      <strong>Техника</strong> - владение мячом, точность
+                      передач, дриблинг
+                    </li>
+                    <li>
+                      <strong>Физика</strong> - скорость, выносливость, сила
+                    </li>
+                    <li>
+                      <strong>Тактика</strong> - понимание игры,
+                      позиционирование
+                    </li>
+                    <li>
+                      <strong>Отношение</strong> - мотивация, работа в команде,
+                      дисциплина
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="rating-players" id="ratingPlayersList">
+                  <!-- Список игроков для оценки будет загружен здесь -->
+                </div>
+
+                <div class="rating-actions">
+                  <button class="btn btn-primary" onclick="saveRatings()">
+                    Сохранить все оценки
+                  </button>
+                  <button
+                    class="btn btn-secondary"
+                    onclick="closeRatingModal()"
+                  >
+                    Отмена
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+      </div>
+    </footer>
+
+    <script src="js/coach.js"></script>
+    <script src="js/coach-lineup.js"></script>
+    <script src="js/coach-ratings.js"></script>
+  </body>
+</html>

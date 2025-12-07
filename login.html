@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Вход в систему</title>
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <h2>Вход в систему</h2>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        </form>
+
+        <div class="auth-footer">
+          <p><strong>Доступ по приглашению</strong></p>
+          <p>
+            Для получения доступа к системе обратитесь к администратору вашей
+            футбольной академии.
+          </p>
+          <p><a href="index.html">Вернуться на главную</a></p>
+        </div>
+
+        <div id="demo-accounts" class="demo-accounts">
+          <h4>Демо-аккаунты:</h4>
+          <p><strong>Админ:</strong> tee.cuss13@gmail.com / 12345</p>
+          <p><strong>Тренер:</strong> coach@example.com / 12345</p>
+          <p><strong>Футболист:</strong> player@example.com / 12345</p>
+          <!-- исправлено -->
+          <p><strong>Родитель:</strong> parent@example.com / 12345</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Добавьте эту строку -->
+    <script src="js/auth.js"></script>
+  </body>
+</html>

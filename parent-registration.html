@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Регистрация родителя</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="login.html">Вход в систему</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="registration-container">
+        <div class="registration-header">
+          <h2>Регистрация родителя</h2>
+          <p>Завершите регистрацию для доступа к информации о вашем ребенке</p>
+        </div>
+
+        <div id="invitation-info" class="info-box hidden">
+          <h4>Приглашение для регистрации:</h4>
+          <p id="invitationDetails">Загрузка информации...</p>
+        </div>
+
+        <div id="player-info" class="info-box">
+          <h4>Информация о футболисте:</h4>
+          <p id="playerDetails">Загрузка информации...</p>
+        </div>
+
+        <form id="parentRegistrationForm" class="registration-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="parentFirstName">Имя родителя *</label>
+              <input type="text" id="parentFirstName" required />
+            </div>
+            <div class="form-group">
+              <label for="parentLastName">Фамилия родителя *</label>
+              <input type="text" id="parentLastName" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="parentEmail">Email родителя *</label>
+            <input type="email" id="parentEmail" required readonly />
+          </div>
+
+          <div class="form-group">
+            <label for="parentPassword">Пароль *</label>
+            <input type="password" id="parentPassword" required minlength="6" />
+            <small>Пароль должен содержать минимум 6 символов</small>
+          </div>
+
+          <div class="form-group">
+            <label for="parentPhone">Телефон для связи *</label>
+            <input
+              type="tel"
+              id="parentPhone"
+              required
+              placeholder="+7 (999) 123-45-67"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="relationship">Родство с футболистом *</label>
+            <select id="relationship" required>
+              <option value="">Выберите родство</option>
+              <option value="mother">Мать</option>
+              <option value="father">Отец</option>
+              <option value="guardian">Опекун</option>
+              <option value="grandmother">Бабушка</option>
+              <option value="grandfather">Дедушка</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="agreeTerms" required />
+              Я согласен с <a href="#" target="_blank">правилами системы</a> и
+              <a href="#" target="_blank">политикой конфиденциальности</a> *
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            Завершить регистрацию
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary hidden"
+            id="loadingBtn"
+            disabled
+          >
+            <span class="loading-spinner"></span>
+            Регистрация...
+          </button>
+        </form>
+
+        <div id="success-message" class="success-message hidden">
+          <h3>Регистрация завершена! ✅</h3>
+          <p>Вы успешно зарегистрированы в системе ChampionsPath.</p>
+          <p>
+            Теперь вы можете отслеживать успехи вашего ребенка, просматривать
+            расписание тренировок и получать уведомления от тренера.
+          </p>
+          <div class="success-actions">
+            <a href="login.html" class="btn btn-primary">Войти в систему</a>
+            <a href="index.html" class="btn btn-secondary">На главную</a>
+          </div>
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+          <h3>Ошибка регистрации ❌</h3>
+          <p id="errorText">
+            Произошла ошибка при регистрации. Пожалуйста, попробуйте еще раз.
+          </p>
+          <button class="btn btn-primary" onclick="location.reload()">
+            Попробовать снова
+          </button>
+        </div>
+
+        <div id="invalid-invitation" class="error-message hidden">
+          <h3>Недействительная ссылка ❌</h3>
+          <p>Данная ссылка для регистрации недействительна или устарела.</p>
+          <p>
+            Пожалуйста, попросите вашего ребенка отправить новое приглашение или
+            обратитесь к администратору системы.
+          </p>
+          <div class="success-actions">
+            <a href="index.html" class="btn btn-primary">На главную</a>
+            <a href="login.html" class="btn btn-secondary">Войти в систему</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+      </div>
+    </footer>
+
+    <script src="js/parent.js"></script>
+  </body>
+</html>

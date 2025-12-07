@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Завершение регистрации</title>
+    <link rel="stylesheet" href="/school-history/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="login.html">Вход в систему</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="registration-container">
+        <div class="registration-header">
+          <h2>Завершение регистрации</h2>
+          <p>
+            Завершите настройку вашей учетной записи в системе ChampionsPath
+          </p>
+        </div>
+
+        <div id="invitation-info" class="info-box">
+          <h4>Информация о приглашении:</h4>
+          <div id="invitationDetails">
+            <!-- Информация будет загружена через JavaScript -->
+          </div>
+        </div>
+
+        <form id="completeRegistrationForm" class="registration-form">
+          <div class="form-section">
+            <h3>🔐 Настройка безопасности</h3>
+            <div class="form-group">
+              <label for="userPassword">Пароль *</label>
+              <input type="password" id="userPassword" required minlength="8" />
+              <small>Пароль должен содержать минимум 8 символов</small>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Подтверждение пароля *</label>
+              <input type="password" id="confirmPassword" required />
+            </div>
+          </div>
+
+          <!-- Дополнительные поля для тренера -->
+          <div id="coach-additional" class="form-section hidden">
+            <h3>👨‍🏫 Дополнительная информация (тренер)</h3>
+            <div class="form-group">
+              <label for="coachLicenseUpload"
+                >Загрузите лицензию/сертификат</label
+              >
+              <input
+                type="file"
+                id="coachLicenseUpload"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+              <small>Формат: PDF, JPG, PNG (макс. 5MB)</small>
+            </div>
+
+            <div class="form-group">
+              <label for="coachQualifications"
+                >Квалификация и образование</label
+              >
+              <textarea
+                id="coachQualifications"
+                rows="3"
+                placeholder="Опишите ваше образование, курсы, сертификаты..."
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Дополнительные поля для родителя -->
+          <div id="parent-additional" class="form-section hidden">
+            <h3>👨‍👩‍👧‍👦 Дополнительная информация (родитель)</h3>
+            <div class="form-group">
+              <label for="parentPassport">Паспортные данные</label>
+              <input
+                type="text"
+                id="parentPassport"
+                placeholder="Серия и номер паспорта"
+              />
+              <small>Для официального оформления документов</small>
+            </div>
+
+            <div class="form-group">
+              <label for="parentSNILS">СНИЛС</label>
+              <input
+                type="text"
+                id="parentSNILS"
+                placeholder="XXX-XXX-XXX XX"
+              />
+            </div>
+          </div>
+
+          <!-- Дополнительные поля для футболиста -->
+          <div id="player-additional" class="form-section hidden">
+            <h3>⚽ Дополнительная информация (футболист)</h3>
+            <div class="form-group">
+              <label for="playerMedicalCard">Медицинская карта</label>
+              <input
+                type="file"
+                id="playerMedicalCard"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+              <small>Загрузите копию медицинской справки</small>
+            </div>
+
+            <div class="form-group">
+              <label for="playerInsurance">Страховой полис</label>
+              <input
+                type="text"
+                id="playerInsurance"
+                placeholder="Номер страхового полиса"
+              />
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>✅ Подтверждение данных</h3>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="agreeTerms" required />
+                Я согласен с <a href="#" target="_blank">правилами системы</a> и
+                <a href="#" target="_blank">политикой конфиденциальности</a> *
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="confirmData" required />
+                Подтверждаю правильность указанных данных *
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              Завершить регистрацию
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary hidden"
+              id="loadingBtn"
+              disabled
+            >
+              <span class="loading-spinner"></span>
+              Сохранение...
+            </button>
+          </div>
+        </form>
+
+        <div id="success-message" class="success-message hidden">
+          <h3>✅ Регистрация завершена!</h3>
+          <p>
+            Ваша учетная запись успешно активирована в системе ChampionsPath.
+          </p>
+          <div id="role-specific-message">
+            <!-- Сообщение будет зависеть от роли -->
+          </div>
+          <div class="success-actions">
+            <a href="login.html" class="btn btn-primary">Войти в систему</a>
+            <a href="index.html" class="btn btn-secondary">На главную</a>
+          </div>
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+          <h3>❌ Ошибка регистрации</h3>
+          <p id="errorText">Произошла ошибка при завершении регистрации.</p>
+          <button class="btn btn-primary" onclick="location.reload()">
+            Попробовать снова
+          </button>
+        </div>
+
+        <div id="invalid-invitation" class="error-message hidden">
+          <h3>❌ Недействительная ссылка</h3>
+          <p>Данная ссылка для регистрации недействительна или устарела.</p>
+          <p>
+            Пожалуйста, обратитесь к администратору системы для получения нового
+            приглашения.
+          </p>
+          <div class="success-actions">
+            <a href="index.html" class="btn btn-primary">На главную</a>
+            <a href="login.html" class="btn btn-secondary">Войти в систему</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+      </div>
+    </footer>
+
+    <script src="../js/complete-registration.js"></script>
+  </body>
+</html>

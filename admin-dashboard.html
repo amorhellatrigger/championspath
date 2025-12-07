@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Панель администратора</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="#" class="active">Панель администратора</a></li>
+              <li><a href="#" id="logoutBtn">Выйти</a></li>
+            </ul>
+          </nav>
+          <div class="user-info">
+            <span>Администратор</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="dashboard-header">
+        <h2>Панель администратора</h2>
+        <p>Управление пользователями и регистрационными приглашениями</p>
+      </div>
+
+      <div class="admin-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="invite-users">
+            Пригласить пользователей
+          </button>
+          <button class="tab-btn" data-tab="pending-invitations">
+            Ожидающие регистрации
+          </button>
+          <button class="tab-btn" data-tab="user-management">
+            Управление пользователями
+          </button>
+          <button class="tab-btn" data-tab="teams-management">
+            Управление командами
+          </button>
+        </div>
+
+        <div class="tab-content">
+          <!-- Приглашение пользователей -->
+          <div id="invite-users" class="tab-pane active">
+            <h3>Пригласить новых пользователей</h3>
+
+            <div class="invitation-types">
+              <div class="invitation-type-card active" data-type="coach">
+                <h4>Тренер</h4>
+                <p>Регистрация тренерского состава</p>
+              </div>
+              <div class="invitation-type-card" data-type="parent">
+                <h4>Родитель</h4>
+                <p>Регистрация родителей футболистов</p>
+              </div>
+              <div class="invitation-type-card" data-type="player">
+                <h4>Футболист</h4>
+                <p>Регистрация игроков</p>
+              </div>
+            </div>
+
+            <!-- Форма для тренера -->
+            <div id="coach-form" class="invitation-form active">
+              <h4>Приглашение тренера</h4>
+              <form id="coachInvitationForm" class="registration-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="coachFirstName">Имя тренера *</label>
+                    <input type="text" id="coachFirstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="coachLastName">Фамилия тренера *</label>
+                    <input type="text" id="coachLastName" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachEmail">Email тренера *</label>
+                  <input type="email" id="coachEmail" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="coachPhone">Телефон тренера</label>
+                  <input
+                    type="tel"
+                    id="coachPhone"
+                    placeholder="+7 (999) 123-45-67"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="coachTeam">Команда/Группа *</label>
+                  <select id="coachTeam" required>
+                    <option value="">Выберите команду</option>
+                    <option value="u10">U10 (до 10 лет)</option>
+                    <option value="u12">U12 (до 12 лет)</option>
+                    <option value="u14">U14 (до 14 лет)</option>
+                    <option value="u16">U16 (до 16 лет)</option>
+                    <option value="u18">U18 (до 18 лет)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="coachExperience">Опыт работы (лет)</label>
+                  <input type="number" id="coachExperience" min="0" max="50" />
+                </div>
+
+                <div class="form-group">
+                  <label for="coachLicense">Лицензия/Сертификат</label>
+                  <input
+                    type="file"
+                    id="coachLicense"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                  />
+                  <small
+                    >Можно загрузить скан лицензии РФС (PDF, JPG, PNG)</small
+                  >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Отправить приглашение тренеру
+                </button>
+              </form>
+            </div>
+
+            <!-- Форма для родителя -->
+            <div id="parent-form" class="invitation-form">
+              <h4>Приглашение родителя</h4>
+              <form id="parentInvitationForm" class="registration-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="parentFirstName">Имя родителя *</label>
+                    <input type="text" id="parentFirstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="parentLastName">Фамилия родителя *</label>
+                    <input type="text" id="parentLastName" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="parentEmail">Email родителя *</label>
+                  <input type="email" id="parentEmail" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="parentPhone">Телефон для связи *</label>
+                  <input
+                    type="tel"
+                    id="parentPhone"
+                    required
+                    placeholder="+7 (999) 123-45-67"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="parentPlayer">Привязка к футболисту *</label>
+                  <select id="parentPlayer" required>
+                    <option value="">Выберите футболиста</option>
+                    <!-- Список футболистов будет загружен через JS -->
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="parentRelationship">Родство *</label>
+                  <select id="parentRelationship" required>
+                    <option value="">Выберите родство</option>
+                    <option value="mother">Мать</option>
+                    <option value="father">Отец</option>
+                    <option value="guardian">Опекун</option>
+                    <option value="grandmother">Бабушка</option>
+                    <option value="grandfather">Дедушка</option>
+                    <option value="other">Другое</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Отправить приглашение родителю
+                </button>
+              </form>
+            </div>
+
+            <!-- Форма для футболиста -->
+            <!-- Форма для футболиста -->
+            <div id="player-form" class="invitation-form">
+              <h4>Создание учетной записи футболиста</h4>
+              <form id="playerInvitationForm" class="registration-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="playerFirstName">Имя футболиста *</label>
+                    <input type="text" id="playerFirstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="playerLastName">Фамилия футболиста *</label>
+                    <input type="text" id="playerLastName" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="playerEmail">Email футболиста *</label>
+                  <input type="email" id="playerEmail" required />
+                  <small
+                    >Этот email будет использоваться для входа в систему</small
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="playerBirthDate">Дата рождения *</label>
+                  <input type="date" id="playerBirthDate" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="playerPosition">Амплуа</label>
+                  <select id="playerPosition">
+                    <option value="">Выберите позицию</option>
+                    <option value="goalkeeper">Вратарь</option>
+                    <option value="defender">Защитник</option>
+                    <option value="midfielder">Полузащитник</option>
+                    <option value="forward">Нападающий</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="playerTeam">Команда *</label>
+                  <select id="playerTeam" required>
+                    <option value="">Выберите команду</option>
+                    <option value="u10">U10 (до 10 лет)</option>
+                    <option value="u12">U12 (до 12 лет)</option>
+                    <option value="u14">U14 (до 14 лет)</option>
+                    <option value="u16">U16 (до 16 лет)</option>
+                    <option value="u18">U18 (до 18 лет)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="playerParentEmail"
+                    >Email родителя для привязки</label
+                  >
+                  <input type="email" id="playerParentEmail" />
+                  <small
+                    >Если футболист несовершеннолетний, укажите email родителя
+                    для привязки</small
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="playerMedicalInfo">Медицинская информация</label>
+                  <textarea
+                    id="playerMedicalInfo"
+                    rows="3"
+                    placeholder="Особенности здоровья, аллергии и т.д."
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>
+                    <input type="checkbox" id="playerCreateLogin" checked />
+                    Создать возможность входа для футболиста
+                  </label>
+                  <small
+                    >Если отмечено, футболист сможет войти в систему со своим
+                    email и временным паролем</small
+                  >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  Создать учетную запись футболиста
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Ожидающие регистрации -->
+          <div id="pending-invitations" class="tab-pane">
+            <h3>Ожидающие завершения регистрации</h3>
+            <div class="stats">
+              <div class="stat-card">
+                <span class="stat-number" id="pendingCoaches">0</span>
+                <span class="stat-label">Тренеров</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="pendingParents">0</span>
+                <span class="stat-label">Родителей</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-number" id="pendingPlayers">0</span>
+                <span class="stat-label">Футболистов</span>
+              </div>
+            </div>
+
+            <div class="invitations-filters">
+              <select id="invitationRoleFilter">
+                <option value="">Все роли</option>
+                <option value="coach">Тренеры</option>
+                <option value="parent">Родители</option>
+                <option value="player">Футболисты</option>
+              </select>
+              <select id="invitationStatusFilter">
+                <option value="pending">Ожидают регистрации</option>
+                <option value="all">Все статусы</option>
+                <option value="completed">Завершены</option>
+                <option value="expired">Просрочены</option>
+              </select>
+            </div>
+
+            <div id="invitationsList" class="invitations-list">
+              <!-- Список приглашений будет загружен через JavaScript -->
+            </div>
+          </div>
+
+          <!-- Управление пользователями -->
+          <div id="user-management" class="tab-pane">
+            <h3>Управление пользователями системы</h3>
+            <div class="users-filters">
+              <select id="userRoleFilter">
+                <option value="">Все роли</option>
+                <option value="admin">Администраторы</option>
+                <option value="coach">Тренеры</option>
+                <option value="player">Футболисты</option>
+                <option value="parent">Родители</option>
+              </select>
+              <input
+                type="text"
+                id="userSearch"
+                placeholder="Поиск пользователей..."
+              />
+              <button class="btn btn-small" onclick="refreshAllData()">
+                🔄 Обновить
+              </button>
+            </div>
+            <div id="usersList" class="users-list">
+              <!-- Пользователи будут загружены через JavaScript -->
+            </div>
+          </div>
+
+          <!-- Управление командами -->
+          <div id="teams-management" class="tab-pane">
+            <h3>Управление командами и группами</h3>
+            <div class="teams-grid">
+              <div class="team-card">
+                <h4>U10 (до 10 лет)</h4>
+                <p>Тренер: <span id="coach-u10">Не назначен</span></p>
+                <p>Футболистов: <span id="players-u10">0</span></p>
+                <button class="btn btn-small" onclick="manageTeam('u10')">
+                  Управление
+                </button>
+              </div>
+              <div class="team-card">
+                <h4>U12 (до 12 лет)</h4>
+                <p>Тренер: <span id="coach-u12">Не назначен</span></p>
+                <p>Футболистов: <span id="players-u12">0</span></p>
+                <button class="btn btn-small" onclick="manageTeam('u12')">
+                  Управление
+                </button>
+              </div>
+              <div class="team-card">
+                <h4>U14 (до 14 лет)</h4>
+                <p>Тренер: <span id="coach-u14">Не назначен</span></p>
+                <p>Футболистов: <span id="players-u14">0</span></p>
+                <button class="btn btn-small" onclick="manageTeam('u14')">
+                  Управление
+                </button>
+              </div>
+              <div class="team-card">
+                <h4>U16 (до 16 лет)</h4>
+                <p>Тренер: <span id="coach-u16">Не назначен</span></p>
+                <p>Футболистов: <span id="players-u16">0</span></p>
+                <button class="btn btn-small" onclick="manageTeam('u16')">
+                  Управление
+                </button>
+              </div>
+              <div class="team-card">
+                <h4>U18 (до 18 лет)</h4>
+                <p>Тренер: <span id="coach-u18">Не назначен</span></p>
+                <p>Футболистов: <span id="players-u18">0</span></p>
+                <button class="btn btn-small" onclick="manageTeam('u18')">
+                  Управление
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно управления командой -->
+    <!-- Модальное окно управления командой -->
+    <div id="teamManagementModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="teamManagementTitle">Управление командой</h3>
+          <button class="close-btn" onclick="closeTeamManagementModal()">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Тренер -->
+          <div class="team-section">
+            <h4>Тренер</h4>
+            <div id="coachSection">
+              <!-- Тренер будет загружен здесь -->
+            </div>
+          </div>
+
+          <!-- Игроки -->
+          <div class="team-section">
+            <h4>Состав команды</h4>
+            <div id="playersSection">
+              <!-- Игроки будут загружены здесь -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeTeamManagementModal()"
+          >
+            Закрыть
+          </button>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+      </div>
+    </footer>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

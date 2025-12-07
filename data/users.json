@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "email": "tee.cuss13@gmail.com",
+      "password": "12345",
+      "role": "admin",
+      "name": "Администратор Системы"
+    },
+    {
+      "email": "coach@example.com",
+      "password": "12345",
+      "role": "coach",
+      "name": "Иван Тренеров"
+    },
+    {
+      "email": "player@example.com",
+      "password": "12345",
+      "role": "player",
+      "name": "Петр Футболистов"
+    },
+    {
+      "email": "parent@example.com",
+      "password": "12345",
+      "role": "parent",
+      "name": "Мария Родителева"
+    }
+  ]
+}

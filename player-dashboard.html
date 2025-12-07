@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChampionsPath - Личный кабинет футболиста</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <span class="logo-icon"></span>
+            <h1>ChampionsPath</h1>
+          </div>
+          <nav>
+            <ul>
+              <li><a href="index.html">Главная</a></li>
+              <li>
+                <a href="player-dashboard.html" class="active">Мой кабинет</a>
+              </li>
+              <li><a href="login.html" id="logoutBtn">Выйти</a></li>
+            </ul>
+          </nav>
+          <div class="user-info">
+            <span id="playerName">Футболист</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="dashboard-header">
+        <h2>Личный кабинет футболиста</h2>
+        <p>Отслеживайте свой прогресс и расписание</p>
+      </div>
+
+      <div class="player-dashboard">
+        <div class="player-sidebar">
+          <div class="player-profile">
+            <div class="profile-header">
+              <h3 id="profilePlayerName">Имя Футболиста</h3>
+              <p id="profileTeam">Команда: U12</p>
+              <p id="profilePosition">Позиция: Полузащитник</p>
+            </div>
+            <div class="profile-stats">
+              <div class="stat-item">
+                <span class="stat-value" id="attendanceRate">95%</span>
+                <span class="stat-label">Посещаемость</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="trainingCount">24</span>
+                <span class="stat-label">Тренировок</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value" id="matchesPlayed">8</span>
+                <span class="stat-label">Матчей</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-content">
+          <div class="content-tabs">
+            <button class="content-tab active" data-tab="schedule">
+              Расписание
+            </button>
+            <button class="content-tab" data-tab="progress">
+              Мой прогресс
+            </button>
+            <button class="content-tab" data-tab="training-tasks">
+              Тренировочные задания
+            </button>
+            <button class="content-tab" data-tab="achievements">
+              Мои достижения
+            </button>
+          </div>
+
+          <div class="content-panes">
+            <!-- Расписание -->
+            <!-- Расписание -->
+            <div id="schedule" class="content-pane active">
+              <h3>Мое расписание</h3>
+              <div class="schedule-view">
+                <div class="schedule-filters">
+                  <button class="filter-btn active" data-filter="calendar">
+                    Календарь
+                  </button>
+                  <button class="filter-btn" data-filter="list">Список</button>
+                </div>
+
+                <!-- Календарь -->
+                <div id="calendarView" class="calendar-view">
+                  <div class="calendar">
+                    <div class="calendar-header">
+                      <h4 id="calendarMonth">Декабрь 2023</h4>
+                      <div class="calendar-nav">
+                        <button class="btn btn-small" onclick="changeMonth(-1)">
+                          ‹ Пред
+                        </button>
+                        <button class="btn btn-small" onclick="goToToday()">
+                          Сегодня
+                        </button>
+                        <button class="btn btn-small" onclick="changeMonth(1)">
+                          След ›
+                        </button>
+                      </div>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                      <!-- Календарь будет сгенерирован через JavaScript -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Список событий -->
+                <div id="listView" class="list-view hidden">
+                  <div class="events-list" id="eventsList">
+                    <!-- Список событий будет загружен через JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Модальное окно события -->
+            <div id="eventModal" class="modal">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h3 id="modalEventTitle">Событие</h3>
+                  <button class="close-modal" onclick="closeEventModal()">
+                    ×
+                  </button>
+                </div>
+                <div id="modalEventContent">
+                  <!-- Содержимое модального окна -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Модальное окно состава на матч -->
+            <div id="lineupModal" class="modal">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h3>Состав команды на матч</h3>
+                  <button class="close-modal" onclick="closeLineupModal()">
+                    ×
+                  </button>
+                </div>
+                <div id="lineupContent">
+                  <!-- Состав команды -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Прогресс -->
+            <!-- Прогресс -->
+            <!-- Прогресс -->
+            <div id="progress" class="content-pane">
+              <h3>Мой прогресс</h3>
+
+              <div class="progress-filters">
+                <select id="progressPeriod" onchange="updateProgressChart()">
+                  <option value="month">За месяц</option>
+                  <option value="quarter">За 3 месяца</option>
+                  <option value="year">За год</option>
+                  <option value="all">За все время</option>
+                </select>
+              </div>
+
+              <div class="progress-metrics">
+                <div class="metric-card">
+                  <h4>Технические навыки</h4>
+                  <div class="metric-value" id="techValue">8.2/10</div>
+                  <div class="metric-trend up">+0.3</div>
+                </div>
+                <div class="metric-card">
+                  <h4>Физическая форма</h4>
+                  <div class="metric-value" id="physValue">7.8/10</div>
+                  <div class="metric-trend up">+0.5</div>
+                </div>
+                <div class="metric-card">
+                  <h4>Тактическое понимание</h4>
+                  <div class="metric-value" id="tacValue">8.5/10</div>
+                  <div class="metric-trend neutral">+0.0</div>
+                </div>
+                <div class="metric-card">
+                  <h4>Отношение к делу</h4>
+                  <div class="metric-value" id="attValue">9.2/10</div>
+                  <div class="metric-trend up">+0.4</div>
+                </div>
+              </div>
+
+              <div class="progress-chart-container">
+                <h4>Динамика прогресса</h4>
+                <div class="chart-controls">
+                  <button class="chart-btn active" data-metric="all">
+                    Общий прогресс
+                  </button>
+                  <button class="chart-btn" data-metric="technical">
+                    Техника
+                  </button>
+                  <button class="chart-btn" data-metric="physical">
+                    Физика
+                  </button>
+                  <button class="chart-btn" data-metric="tactical">
+                    Тактика
+                  </button>
+                  <button class="chart-btn" data-metric="attitude">
+                    Отношение
+                  </button>
+                </div>
+                <div class="progress-chart" id="progressChart">
+                  <!-- График прогресса -->
+                </div>
+              </div>
+
+              <!-- ДОБАВЬТЕ ЭТОТ БЛОК ДЛЯ КОММЕНТАРИЕВ ТРЕНЕРА -->
+              <div class="coach-feedback-section">
+                <h4>Комментарии тренера</h4>
+                <div class="feedback-container">
+                  <div class="feedback-list" id="feedbackList">
+                    <!-- Комментарии тренера будут загружаться здесь -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Тренировочные задания -->
+            <div id="training-tasks" class="content-pane">
+              <h3>Тренировочные задания</h3>
+              <div class="tasks-list">
+                <div class="task-item">
+                  <h4>Упражнение на дриблинг</h4>
+                  <p>Выполнить 3 подхода по 10 повторений</p>
+                  <span class="task-deadline">До: 20.12.2023</span>
+                  <div class="task-status pending">Не начато</div>
+                </div>
+                <div class="task-item">
+                  <h4>Силовая тренировка</h4>
+                  <p>Упражнения для ног и корпуса</p>
+                  <span class="task-deadline">До: 18.12.2023</span>
+                  <div class="task-status in-progress">В процессе</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Сообщения -->
+            <div id="achievements" class="content-pane">
+              <h3>Мои достижения</h3>
+              <div class="achievements-container">
+                <div class="achievements-stats">
+                  <div class="achievement-stat">
+                    <div class="stat-icon">⚽</div>
+                    <div class="stat-info">
+                      <span class="stat-value" id="totalGoals">0</span>
+                      <span class="stat-label">Забито голов</span>
+                    </div>
+                  </div>
+                  <div class="achievement-stat">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                      <span class="stat-value" id="totalAssists">0</span>
+                      <span class="stat-label">Голевых передач</span>
+                    </div>
+                  </div>
+                  <div class="achievement-stat">
+                    <div class="stat-icon">🛡️</div>
+                    <div class="stat-info">
+                      <span class="stat-value" id="cleanSheets">0</span>
+                      <span class="stat-label">Сухих матчей</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 ChampionsPath - Система управления тренировочным процессом</p>
+      </div>
+    </footer>
+
+    <script src="js/player.js"></script>
+  </body>
+</html>
